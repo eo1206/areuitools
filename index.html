@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Herramientas descargables para AutoCAD, Excel, Python y LaTeX.">
+  <title>ArquiCode Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="ArquiCode Hub">
+      <span class="brand-mark">AC</span>
+      <span>ArquiCode <strong>Hub</strong></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+    <nav id="nav">
+      <a href="#herramientas">Herramientas</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#documentacion">Documentación</a>
+      <a class="nav-github" data-github href="#">Colaborar en GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">AUTOMATIZACIÓN PARA ARQUITECTURA Y ESTRUCTURAS</p>
+        <h1>Descarga herramientas.<br><span>Acelera tu trabajo.</span></h1>
+        <p class="lead">Programas, rutinas y plantillas listas para AutoCAD, Excel, Python y LaTeX, con instrucciones claras de instalación y uso.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#herramientas">Explorar herramientas</a>
+          <a class="btn secondary" href="#como-funciona">Ver cómo funciona</a>
+        </div>
+        <div class="stats">
+          <div><strong id="toolCount">0</strong><span>herramientas</span></div>
+          <div><strong>Directas</strong><span>descargas desde la web</span></div>
+          <div><strong>Abierto</strong><span>a contribuciones</span></div>
+        </div>
+      </div>
+      <div class="hero-panel" aria-hidden="true">
+        <div class="code-window">
+          <div class="window-top"><i></i><i></i><i></i><span>flujo_proyecto.py</span></div>
+          <pre><code><b>01</b>  Excel recoge los datos
+<b>02</b>  Python valida y calcula
+<b>03</b>  LaTeX genera la memoria
+<b>04</b>  AutoCAD dibuja detalles
+<b>05</b>  PDF listo para entregar</code></pre>
+        </div>
+        <div class="floating-card card-one">.LSP <small>AutoCAD</small></div>
+        <div class="floating-card card-two">.XLSX <small>Datos</small></div>
+        <div class="floating-card card-three">.TEX <small>Reporte</small></div>
+      </div>
+    </section>
+
+    <section class="section" id="herramientas">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CATÁLOGO</p>
+          <h2>Herramientas disponibles</h2>
+        </div>
+        <div class="filters">
+          <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar herramienta..."></label>
+          <select id="categoryFilter" aria-label="Filtrar por categoría">
+            <option value="all">Todas las categorías</option>
+          </select>
+        </div>
+      </div>
+      <div class="tool-grid" id="toolGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No se encontraron herramientas con esos filtros.</p>
+    </section>
+
+    <section class="workflow section" id="como-funciona">
+      <div class="section-heading compact">
+        <div>
+          <p class="eyebrow">SIN COMPLICACIONES</p>
+          <h2>Descarga desde aquí, colabora en GitHub</h2>
+        </div>
+      </div>
+      <div class="steps">
+        <article><span>01</span><h3>Elige</h3><p>Revisa requisitos, versión, capturas y funciones antes de descargar.</p></article>
+        <article><span>02</span><h3>Descarga</h3><p>El archivo sale directamente del sitio alojado en Vercel, sin obligarte a entrar a GitHub.</p></article>
+        <article><span>03</span><h3>Instala</h3><p>Sigue la guía incluida en cada paquete y consulta los errores comunes.</p></article>
+        <article><span>04</span><h3>Aporta</h3><p>Para sugerencias, errores o código nuevo, abre una discusión o solicitud en GitHub.</p></article>
+      </div>
+    </section>
+
+    <section class="docs-section section" id="documentacion">
+      <div>
+        <p class="eyebrow">DOCUMENTACIÓN</p>
+        <h2>Cada descarga incluye lo necesario</h2>
+        <p>Los paquetes incorporan archivos de ejemplo, requisitos, pasos de instalación, instrucciones de uso y una sección de solución de problemas.</p>
+        <a class="text-link" href="/docs/guia-general.html">Abrir guía general →</a>
+      </div>
+      <div class="checklist">
+        <p>✓ Archivos listos para usar</p>
+        <p>✓ Ejemplos editables</p>
+        <p>✓ Instalación paso a paso</p>
+        <p>✓ Código fuente identificado</p>
+        <p>✓ Canal de ayuda en GitHub</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="toolModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close aria-label="Cerrar">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer>
+    <a class="brand footer-brand" href="#inicio"><span class="brand-mark">AC</span><span>ArquiCode Hub</span></a>
+    <p>Herramientas para arquitectura, estructuras y automatización.</p>
+    <div><a href="#herramientas">Descargas</a><a data-github href="#">GitHub</a><a href="/docs/guia-general.html">Ayuda</a></div>
+  </footer>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
